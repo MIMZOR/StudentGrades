@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="StudentGrades.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:StudentGrades.Converters">
+    <UserControl.Resources>
+        <conv:GradeToBrushConverter x:Key="GradeToBrush"/>
+    </UserControl.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Добавить дисциплину" Command="{Binding AddNewCommand}" Padding="10,5"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Subjects}" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дисциплина" Binding="{Binding Discipline}" Width="2*"/>
+                <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}" Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Foreground" Value="{Binding Grade, Converter={StaticResource GradeToBrush}}"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Кредиты" Binding="{Binding Credits}" Width="*"/>
+                <DataGridTextColumn Header="Тип контроля" Binding="{Binding ControlType}" Width="*"/>
+                <DataGridTemplateColumn Header="Действия" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="✎" Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" Margin="2"/>
+                                <Button Content="🗑" Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}" Margin="2"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock Text="GPA: " FontWeight="Bold"/>
+            <TextBlock Text="{Binding Gpa, StringFormat={}{0:F2}}" Margin="0,0,20,0"/>
+            <TextBlock Text="Задолженностей: " FontWeight="Bold"/>
+            <TextBlock Text="{Binding FailuresCount}" Margin="0,0,20,0"/>
+            <TextBlock Text="Всего кредитов: " FontWeight="Bold"/>
+            <TextBlock Text="{Binding TotalCredits}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
